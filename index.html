@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>切割字幕图片生成器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="logo">切割字幕图片生成器</div>
+    <div class="actions">
+      <input id="fileInput" type="file" accept="image/*">
+      <button id="resetBtn">重置</button>
+      <button id="exportBtn">导出PNG</button>
+    </div>
+  </div>
+  <div class="container">
+    <div class="preview-area" id="dropZone">
+      <canvas id="preview" width="1280" height="720"></canvas>
+      <div class="hint">拖拽图片到此处或使用上方上传</div>
+    </div>
+    <div class="panel">
+      <div class="group">
+        <div class="group-title">文本</div>
+        <label>多行文本</label>
+        <textarea id="linesInput" rows="6" placeholder="每行一条"></textarea>
+        <div class="row">
+          <label>字体</label>
+          <input id="fontFamily" type="text" value="Segoe UI, Helvetica, Arial, sans-serif">
+        </div>
+        <div class="row">
+          <label>字号</label>
+          <input id="fontSize" type="number" min="12" max="96" step="1" value="32">
+        </div>
+        <div class="row">
+          <label>字重</label>
+          <select id="fontWeight">
+            <option value="400">Regular</option>
+            <option value="500">Medium</option>
+            <option value="600">SemiBold</option>
+            <option value="700">Bold</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>文字颜色</label>
+          <input id="textColor" type="color" value="#ffffff">
+        </div>
+        <div class="row">
+          <label>描边颜色</label>
+          <input id="strokeColor" type="color" value="#000000">
+        </div>
+        <div class="row">
+          <label>描边粗细</label>
+          <input id="strokeWidth" type="number" min="0" max="10" step="0.5" value="1.5">
+        </div>
+        <div class="row">
+          <label>阴影强度</label>
+          <input id="shadowAlpha" type="range" min="0" max="1" step="0.05" value="0.4">
+        </div>
+        <div class="row">
+          <label>对齐</label>
+          <select id="align">
+            <option value="center">居中</option>
+            <option value="left">左对齐</option>
+            <option value="right">右对齐</option>
+          </select>
+        </div>
+      </div>
+      <div class="group">
+        <div class="group-title">背景条</div>
+        <div class="row">
+          <label>颜色</label>
+          <input id="barColor" type="color" value="#ffffff">
+        </div>
+        <div class="row">
+          <label>不透明度</label>
+          <input id="barAlpha" type="range" min="0" max="1" step="0.05" value="0.65">
+        </div>
+        <div class="row">
+          <label>圆角</label>
+          <input id="barRadius" type="number" min="0" max="30" step="1" value="8">
+        </div>
+        <div class="row">
+          <label>左右内边距</label>
+          <input id="padX" type="number" min="0" max="200" step="1" value="24">
+        </div>
+        <div class="row">
+          <label>上下内边距</label>
+          <input id="padY" type="number" min="0" max="200" step="1" value="7">
+        </div>
+        <div class="row">
+          <label>条带高度模式</label>
+          <select id="heightMode">
+            <option value="auto">自适应</option>
+            <option value="fixed">固定</option>
+          </select>
+          <input id="fixedHeight" type="number" min="20" max="300" step="1" value="56">
+        </div>
+      </div>
+      <div class="group">
+        <div class="group-title">切割与布局</div>
+        <div class="row">
+          <label>行间缝隙</label>
+          <input id="gap" type="number" min="0" max="60" step="1" value="12">
+        </div>
+        <div class="row">
+          <label>底部边距</label>
+          <input id="marginBottom" type="number" min="0" max="200" step="1" value="24">
+        </div>
+        <div class="row">
+          <label>左右边距</label>
+          <input id="marginX" type="number" min="0" max="200" step="1" value="24">
+        </div>
+        <div class="row">
+          <label>宽度策略</label>
+          <select id="widthStrategy">
+            <option value="full">全宽</option>
+            <option value="uniform">贴文统一</option>
+          </select>
+        </div>
+      </div>
+      <div class="group">
+        <div class="group-title">导出</div>
+        <div class="row">
+          <label>倍率</label>
+          <select id="scale">
+            <option value="1">1x</option>
+            <option value="2" selected>2x</option>
+            <option value="3">3x</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>水印</label>
+          <input id="watermarkText" type="text" placeholder="可选水印">
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
+
